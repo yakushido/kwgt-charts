@@ -84,5 +84,129 @@ def main():
     img.save("nikkei.png")
     print("saved nikkei.png", closes[-1])
 
+
+
+
+def sketch_w(d, pts, color, w0, seed):
+    random.seed(seed)
+    for col, off, wmul in [((*color, 110), (2, 1), 1.25), ((*color, 255), (0, 0), 1.0)]:
+        jp = [(x + off[0] + random.uniform(-1.6, 1.6), y + off[1] + random.uniform(-1.6, 1.6)) for x, y in pts]
+        for i in range(len(jp) - 1):
+            w = w0 * wmul * random.uniform(0.85, 1.1)
+            d.line([jp[i], jp[i + 1]], fill=col, width=int(w))
+            d.ellipse([jp[i][0] - w / 2, jp[i][1] - w / 2, jp[i][0] + w / 2, jp[i][1] + w / 2], fill=col)
+
+# ---------- weather (Kanoya) ----------
+LAT, LON, CITY = 31.3783, 130.8517, "鹿屋市"
+WMO = {0: "晴れ", 1: "晴れ", 2: "晴れ時々曇り", 3: "曇り", 45: "霧", 48: "霧",
+       51: "霧雨", 53: "霧雨", 55: "霧雨", 56: "霧雨", 57: "霧雨",
+       61: "雨", 63: "雨", 65: "雨", 66: "雨", 67: "雨",
+       71: "雪", 73: "雪", 75: "雪", 77: "雪",
+       80: "にわか雨", 81: "にわか雨", 82: "にわか雨", 85: "雪", 86: "雪",
+       95: "雷雨", 96: "雷雨", 99: "雷雨"}
+
+def wkind(code):
+    if code == 0: return "sun"
+    if code in (1, 2): return "suncloud"
+    if code in (3, 45, 48): return "cloud"
+    if code in (71, 73, 75, 77, 85, 86): return "snow"
+    return "rain"
+
+def cloud_pts(cx, cy, s):
+    import math as m
+    circles = [(-0.30, 0.03, 0.17), (-0.02, -0.10, 0.26), (0.28, 0.04, 0.18)]
+    pts = []
+    x0, x1 = cx - 0.47 * s, cx + 0.46 * s
+    steps = 36
+    for i in range(steps + 1):
+        x = x0 + (x1 - x0) * i / steps
+        top = None
+        for ox, oy, r in circles:
+            dx = (x - cx) / s - ox
+            if abs(dx) < r:
+                y = cy + (oy - m.sqrt(r * r - dx * dx)) * s
+                top = y if top is None else min(top, y)
+        if top is not None:
+            pts.append((x, top))
+    pts.append((x1, cy + 0.20 * s))
+    pts.append((x0, cy + 0.20 * s))
+    pts.append(pts[0])
+    return pts
+
+def draw_wicon(d, cx, cy, s, kind, seed):
+    GOLD = (186, 130, 44)
+    def cloud(ox=0, oy=0, sc=1.0):
+        sketch_w(d, cloud_pts(cx + ox, cy + oy, s * sc), (92, 60, 42), 5, seed + 7)
+    def sun(ox=0, oy=0, sc=1.0):
+        pts = [(cx + ox + math.cos(math.radians(a)) * 0.22 * s * sc, cy + oy + math.sin(math.radians(a)) * 0.22 * s * sc) for a in range(0, 361, 20)]
+        sketch_w(d, pts, GOLD, 5, seed + 3)
+        for a in range(0, 360, 45):
+            r0, r1 = 0.32 * s * sc, 0.46 * s * sc
+            sketch_w(d, [(cx + ox + math.cos(math.radians(a)) * r0, cy + oy + math.sin(math.radians(a)) * r0),
+                         (cx + ox + math.cos(math.radians(a)) * r1, cy + oy + math.sin(math.radians(a)) * r1)], GOLD, 5, seed + a)
+    if kind == "sun":
+        sun()
+    elif kind == "suncloud":
+        sun(-0.24 * s, -0.22 * s, 0.78); cloud(0.10 * s, 0.14 * s, 0.88)
+    elif kind == "cloud":
+        cloud()
+    elif kind == "rain":
+        cloud(0, -0.16 * s, 0.95)
+        for dx in (-0.30, 0.0, 0.30):
+            sketch_w(d, [(cx + dx * s, cy + 0.26 * s), (cx + dx * s - 0.08 * s, cy + 0.48 * s)], (66, 88, 122), 5, seed + int(dx * 100))
+    elif kind == "snow":
+        cloud(0, -0.16 * s, 0.95)
+        for dx in (-0.28, 0.02, 0.32):
+            for a in (0, 60, 120):
+                sketch_w(d, [(cx + dx * s - math.cos(math.radians(a)) * 0.07 * s, cy + 0.38 * s - math.sin(math.radians(a)) * 0.07 * s),
+                             (cx + dx * s + math.cos(math.radians(a)) * 0.07 * s, cy + 0.38 * s + math.sin(math.radians(a)) * 0.07 * s)], (66, 88, 122), 4, seed + int(dx * 100) + a)
+
+def make_weather():
+    import urllib.parse
+    q = urllib.parse.urlencode({
+        "latitude": LAT, "longitude": LON, "timezone": "Asia/Tokyo", "forecast_days": 2,
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"})
+    url = "https://api.open-meteo.com/v1/forecast?" + q
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    w = json.load(urllib.request.urlopen(req, timeout=30))
+    day = w["daily"]
+    code = day["weather_code"][0]
+    W, H = 1240, 360
+    random.seed(11)
+    base = np.zeros((H, W, 3), dtype=float); base[:] = (198, 186, 165)
+    noise = np.random.normal(0, 7, (H, W, 1))
+    lowf = np.array(Image.fromarray((np.random.rand(12, 40) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), dtype=float)
+    base += noise + ((lowf - 127) / 127 * 13)[..., None]
+    img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert("RGB")
+    d = ImageDraw.Draw(img, "RGBA")
+    for _ in range(140):
+        x, y = random.uniform(0, W), random.uniform(0, H); ln = random.uniform(4, 22)
+        col = (120, 104, 80, random.randint(18, 44)) if random.random() < 0.6 else (240, 234, 220, random.randint(20, 46))
+        d.line([x, y, x + ln, y + random.uniform(-2, 2)], fill=col, width=1)
+    FB = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+    FR = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+    BROWN = (92, 60, 42); RUST = (172, 78, 44); INDIGO = (66, 88, 122)
+    draw_wicon(d, 170, 175, 215, wkind(code), 41)
+    d.text((330, 55), WMO.get(code, ""), font=ImageFont.truetype(FB, 62), fill=BROWN)
+    f_m = ImageFont.truetype(FR, 42)
+    d.text((330, 165), f"最高 {day['temperature_2m_max'][0]:.0f}°", font=f_m, fill=RUST)
+    d.text((560, 165), f"最低 {day['temperature_2m_min'][0]:.0f}°", font=f_m, fill=INDIGO)
+    pp = day["precipitation_probability_max"][0]
+    d.text((790, 165), f"降水確率 {pp if pp is not None else '--'}%", font=f_m, fill=BROWN)
+    now = datetime.now(JST)
+    d.text((W - 30, H - 52), f"{CITY} {now:%m/%d %H:%M} 更新", font=ImageFont.truetype(FR, 26), fill=(110, 88, 64), anchor="ra")
+    img.save("weather.png")
+    print("saved weather.png", WMO.get(code))
+
 if __name__ == "__main__":
     main()
+    try:
+        make_weather()
+        import os, subprocess
+        if os.environ.get("GITHUB_ACTIONS"):
+            subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=False)
+            subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], check=False)
+            subprocess.run(["git", "add", "weather.png"], check=False)
+            subprocess.run(["git", "commit", "-m", "Update weather"], check=False)
+    except Exception as e:
+        print("weather failed:", e)
