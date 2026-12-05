@@ -14,14 +14,15 @@ def fetch_closes():
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     data = json.load(urllib.request.urlopen(req, timeout=30))
     closes = data["chart"]["result"][0]["indicators"]["quote"][0]["close"]
-    return [c for c in closes if c][-40:]
+    return [c for c in closes if c]
 
 def ma(data, n):
     return [sum(data[i - n + 1:i + 1]) / n if i >= n - 1 else None for i in range(len(data))]
 
 def main():
-    closes = fetch_closes()
-    ma5, ma25 = ma(closes, 5), ma(closes, 25)
+    all_closes = fetch_closes()
+    all_ma5, all_ma25 = ma(all_closes, 5), ma(all_closes, 25)
+    closes, ma5, ma25 = all_closes[-40:], all_ma5[-40:], all_ma25[-40:]
 
     W, H = 1240, 720
     random.seed(3)
