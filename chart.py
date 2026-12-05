@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 JST = timezone(timedelta(hours=9))
 
 def fetch_closes():
-    url = "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=3mo&interval=1d"
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=6mo&interval=1d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     data = json.load(urllib.request.urlopen(req, timeout=30))
     closes = data["chart"]["result"][0]["indicators"]["quote"][0]["close"]
