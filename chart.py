@@ -196,7 +196,7 @@ def make_weather():
     d.text((W / 2, 830), f"降水確率 {pp if pp is not None else '--'}%", font=f_m, fill=BROWN, anchor="ma")
     now = datetime.now(JST)
     d.text((W / 2, H - 70), f"{now:%m/%d %H:%M} 更新", font=ImageFont.truetype(FR, 28), fill=(110, 88, 64), anchor="ma")
-    img.save("weather.png")
+    img.save("weather_p.png")
     print("saved weather.png", WMO.get(code))
 
 if __name__ == "__main__":
@@ -207,7 +207,7 @@ if __name__ == "__main__":
         if os.environ.get("GITHUB_ACTIONS"):
             subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=False)
             subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], check=False)
-            subprocess.run(["git", "add", "weather.png"], check=False)
+            subprocess.run(["git", "add", "weather_p.png"], check=False)
             subprocess.run(["git", "commit", "-m", "Update weather"], check=False)
     except Exception as e:
         print("weather failed:", e)
