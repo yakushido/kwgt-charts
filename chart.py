@@ -171,30 +171,31 @@ def make_weather():
     w = json.load(urllib.request.urlopen(req, timeout=30))
     day = w["daily"]
     code = day["weather_code"][0]
-    W, H = 1240, 360
+    W, H = 620, 1240
     random.seed(11)
     base = np.zeros((H, W, 3), dtype=float); base[:] = (198, 186, 165)
     noise = np.random.normal(0, 7, (H, W, 1))
-    lowf = np.array(Image.fromarray((np.random.rand(12, 40) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), dtype=float)
+    lowf = np.array(Image.fromarray((np.random.rand(40, 20) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), dtype=float)
     base += noise + ((lowf - 127) / 127 * 13)[..., None]
     img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert("RGB")
     d = ImageDraw.Draw(img, "RGBA")
-    for _ in range(140):
+    for _ in range(200):
         x, y = random.uniform(0, W), random.uniform(0, H); ln = random.uniform(4, 22)
         col = (120, 104, 80, random.randint(18, 44)) if random.random() < 0.6 else (240, 234, 220, random.randint(20, 46))
         d.line([x, y, x + ln, y + random.uniform(-2, 2)], fill=col, width=1)
     FB = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
     FR = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
     BROWN = (92, 60, 42); RUST = (172, 78, 44); INDIGO = (66, 88, 122)
-    draw_wicon(d, 170, 175, 215, wkind(code), 41)
-    d.text((330, 55), WMO.get(code, ""), font=ImageFont.truetype(FB, 62), fill=BROWN)
-    f_m = ImageFont.truetype(FR, 42)
-    d.text((330, 165), f"最高 {day['temperature_2m_max'][0]:.0f}°", font=f_m, fill=RUST)
-    d.text((560, 165), f"最低 {day['temperature_2m_min'][0]:.0f}°", font=f_m, fill=INDIGO)
+    d.text((W / 2, 48), CITY, font=ImageFont.truetype(FB, 44), fill=BROWN, anchor="ma")
+    draw_wicon(d, W / 2, 330, 300, wkind(code), 41)
+    d.text((W / 2, 540), WMO.get(code, ""), font=ImageFont.truetype(FB, 58), fill=BROWN, anchor="ma")
+    f_m = ImageFont.truetype(FR, 46)
+    d.text((W / 2 - 20, 700), f"最高 {day['temperature_2m_max'][0]:.0f}°", font=f_m, fill=RUST, anchor="ra")
+    d.text((W / 2 + 20, 700), f"最低 {day['temperature_2m_min'][0]:.0f}°", font=f_m, fill=INDIGO, anchor="la")
     pp = day["precipitation_probability_max"][0]
-    d.text((790, 165), f"降水確率 {pp if pp is not None else '--'}%", font=f_m, fill=BROWN)
+    d.text((W / 2, 830), f"降水確率 {pp if pp is not None else '--'}%", font=f_m, fill=BROWN, anchor="ma")
     now = datetime.now(JST)
-    d.text((W - 30, H - 52), f"{CITY} {now:%m/%d %H:%M} 更新", font=ImageFont.truetype(FR, 26), fill=(110, 88, 64), anchor="ra")
+    d.text((W / 2, H - 70), f"{now:%m/%d %H:%M} 更新", font=ImageFont.truetype(FR, 28), fill=(110, 88, 64), anchor="ma")
     img.save("weather.png")
     print("saved weather.png", WMO.get(code))
 
