@@ -1,0 +1,58 @@
+//@version=5
+// 薬師堂メソッド「帯」インジケーター
+// 帯 = 直近126営業日の出来高プロファイル最多帯（価格レンジ40分割・出来高を安値〜高値へ均等配分）
+// スペース(listquadrants)・bottom_check と同一の計算方法
+indicator("薬師堂 帯（126日・最多帯）", overlay=true, max_bars_back=500)
+
+len      = input.int(126, "帯の計算期間（営業日）", minval=10)
+bins     = input.int(40,  "分割数", minval=5)
+showZone = input.bool(true, "押し目ゾーン（帯上端〜-8%）を表示")
+extendN  = input.int(30, "右への延長（本数）", minval=0)
+
+f_band(p_len, p_bins) =>
+    n = math.min(p_len, bar_index + 1)
+    winLo = ta.lowest(low, n)
+    winHi = ta.highest(high, n)
+    width = (winHi - winLo) / p_bins
+    totals = array.new_float(p_bins, 0.0)
+    if width > 0
+        for i = 0 to n - 1
+            v = nz(volume[i], 0)
+            h = high[i]
+            l = low[i]
+            span = h - l
+            if v > 0 and span > 0
+                first = math.max(0, int(math.floor((l - winLo) / width)))
+                last = math.min(p_bins - 1, int(math.floor((h - winLo) / width)))
+                for j = first to last
+                    binLo = winLo + j * width
+                    overlap = math.min(h, binLo + width) - math.max(l, binLo)
+                    if overlap > 0
+                        array.set(totals, j, array.get(totals, j) + v * overlap / span)
+            else if v > 0
+                idx = math.min(p_bins - 1, math.max(0, int(math.floor((close[i] - winLo) / width))))
+                array.set(totals, idx, array.get(totals, idx) + v)
+    best = array.indexof(totals, array.max(totals))
+    bLo = winLo + best * width
+    bHi = winLo + (best + 1) * width
+    [bLo, bHi, n]
+
+var box bandBox = na
+var box zoneBox = na
+var label infoLbl = na
+
+if barstate.islast
+    [bandLo, bandHi, usedBars] = f_band(len, bins)
+    box.delete(bandBox)
+    box.delete(zoneBox)
+    label.delete(infoLbl)
+    x1 = bar_index - usedBars + 1
+    x2 = bar_index + extendN
+    bandBox := box.new(x1, bandHi, x2, bandLo, border_color=color.new(color.orange, 0), border_width=1, bgcolor=color.new(color.orange, 85))
+    if showZone
+        zoneBox := box.new(bar_index, bandHi, x2, bandHi * 0.92, border_color=na, bgcolor=color.new(color.blue, 88))
+    div = (close - bandHi) / bandHi * 100
+    pos = close > bandHi ? "帯の上" : close < bandLo ? "帯の下" : "帯の中"
+    gate = div >= 15 ? " ／ 乖離15%超" : ""
+    txt = "帯 " + str.tostring(bandLo, "#,###") + "〜" + str.tostring(bandHi, "#,###") + "  乖離 " + str.tostring(div, "+#.#") + "%（" + pos + "）" + gate
+    infoLbl := label.new(bar_index + 2, bandHi, txt, style=label.style_label_left, color=color.new(color.black, 100), textcolor=color.orange, size=size.normal)
