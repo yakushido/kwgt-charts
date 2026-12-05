@@ -172,17 +172,8 @@ def make_weather():
     day = w["daily"]
     code = day["weather_code"][0]
     W, H = 620, 1240
-    random.seed(11)
-    base = np.zeros((H, W, 3), dtype=float); base[:] = (198, 186, 165)
-    noise = np.random.normal(0, 7, (H, W, 1))
-    lowf = np.array(Image.fromarray((np.random.rand(40, 20) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), dtype=float)
-    base += noise + ((lowf - 127) / 127 * 13)[..., None]
-    img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert("RGB")
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
-    for _ in range(200):
-        x, y = random.uniform(0, W), random.uniform(0, H); ln = random.uniform(4, 22)
-        col = (120, 104, 80, random.randint(18, 44)) if random.random() < 0.6 else (240, 234, 220, random.randint(20, 46))
-        d.line([x, y, x + ln, y + random.uniform(-2, 2)], fill=col, width=1)
     FB = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
     FR = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
     BROWN = (92, 60, 42); RUST = (172, 78, 44); INDIGO = (66, 88, 122)
