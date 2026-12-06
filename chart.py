@@ -204,35 +204,35 @@ def make_weather():
     except Exception as e:
         print("jma pops failed:", e)
         jma_blocks = []
-    W, H = 620, 1240
+    W, H = 1240, 1240
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
     FB = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
     FR = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
     BROWN = (92, 60, 42); RUST = (172, 78, 44); INDIGO = (66, 88, 122)
-    d.text((W / 2, 48), CITY, font=ImageFont.truetype(FB, 44), fill=BROWN, anchor="ma")
-    draw_wicon(d, W / 2, 330, 300, wkind(code), 41)
-    d.text((W / 2, 540), WMO.get(code, ""), font=ImageFont.truetype(FB, 58), fill=BROWN, anchor="ma")
-    f_m = ImageFont.truetype(FR, 46)
-    d.text((W / 2 - 20, 700), f"最高 {day['temperature_2m_max'][0]:.0f}°", font=f_m, fill=RUST, anchor="ra")
-    d.text((W / 2 + 20, 700), f"最低 {day['temperature_2m_min'][0]:.0f}°", font=f_m, fill=INDIGO, anchor="la")
+    d.text((W / 2, 54), CITY, font=ImageFont.truetype(FB, 88), fill=BROWN, anchor="ma")
+    draw_wicon(d, 330, 460, 430, wkind(code), 41)
+    d.text((330, 712), WMO.get(code, ""), font=ImageFont.truetype(FB, 104), fill=BROWN, anchor="ma")
+    f_t = ImageFont.truetype(FR, 92)
+    d.text((880, 330), f"最高 {day['temperature_2m_max'][0]:.0f}°", font=f_t, fill=RUST, anchor="ma")
+    d.text((880, 470), f"最低 {day['temperature_2m_min'][0]:.0f}°", font=f_t, fill=INDIGO, anchor="ma")
     if jma_blocks:
-        d.text((W / 2, 800), "降水確率", font=ImageFont.truetype(FB, 34), fill=BROWN, anchor="ma")
+        d.text((W / 2, 838), "降水確率", font=ImageFont.truetype(FB, 58), fill=BROWN, anchor="ma")
         n = len(jma_blocks)
-        f_h = ImageFont.truetype(FR, 26)
-        f_p = ImageFont.truetype(FB, 42)
+        f_h = ImageFont.truetype(FR, 48)
+        f_p = ImageFont.truetype(FB, 88)
         for i, (st, en, pop) in enumerate(jma_blocks):
             cx = W * (i + 0.5) / n
-            d.text((cx, 852), f"{st.hour}-{en.hour if en.hour else 24}時", font=f_h, fill=(110, 88, 64), anchor="ma")
-            d.text((cx, 892), f"{pop}%", font=f_p, fill=BROWN, anchor="ma")
-        d.text((W / 2, 962), "気象庁・大隅地方", font=ImageFont.truetype(FR, 22), fill=(110, 88, 64), anchor="ma")
+            d.text((cx, 912), f"{st.hour}-{en.hour if en.hour else 24}時", font=f_h, fill=(110, 88, 64), anchor="ma")
+            d.text((cx, 972), f"{pop}%", font=f_p, fill=BROWN, anchor="ma")
+        d.text((W / 2, 1096), "気象庁・大隅地方", font=ImageFont.truetype(FR, 38), fill=(110, 88, 64), anchor="ma")
     else:
         pp = day["precipitation_probability_max"][0]
-        d.text((W / 2, 830), f"降水確率 {pp if pp is not None else '--'}%", font=f_m, fill=BROWN, anchor="ma")
+        d.text((W / 2, 900), f"降水確率 {pp if pp is not None else '--'}%", font=ImageFont.truetype(FR, 88), fill=BROWN, anchor="ma")
     now = datetime.now(JST)
-    d.text((W / 2, H - 70), f"{now:%m/%d %H:%M} 更新", font=ImageFont.truetype(FR, 28), fill=(110, 88, 64), anchor="ma")
-    img.save("weather_p.png")
-    print("saved weather.png", WMO.get(code))
+    d.text((W / 2, H - 64), f"{now:%m/%d %H:%M} 更新", font=ImageFont.truetype(FR, 40), fill=(110, 88, 64), anchor="ma")
+    img.save("weather_sq.png")
+    print("saved weather_sq.png", WMO.get(code))
 
 if __name__ == "__main__":
     main()
@@ -242,7 +242,7 @@ if __name__ == "__main__":
         if os.environ.get("GITHUB_ACTIONS"):
             subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=False)
             subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], check=False)
-            subprocess.run(["git", "add", "weather_p.png"], check=False)
+            subprocess.run(["git", "add", "weather_sq.png"], check=False)
             subprocess.run(["git", "commit", "-m", "Update weather"], check=False)
     except Exception as e:
         print("weather failed:", e)
