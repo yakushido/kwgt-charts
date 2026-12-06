@@ -1,1 +1,1 @@
-run 2026-12-06 12:05 weekend-midday
+run 2026-12-06 12:16 jma-pops-switch
