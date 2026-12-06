@@ -2,12 +2,21 @@
 // 薬師堂メソッド「帯」インジケーター
 // 帯 = 直近126営業日の出来高プロファイル最多帯（価格レンジ40分割・出来高を安値〜高値へ均等配分）
 // スペース(listquadrants)・bottom_check と同一の計算方法
-indicator("薬師堂 帯 v3（126日・最多帯）", overlay=true, max_bars_back=500)
+indicator("薬師堂 帯 v4（126日・最多帯）", overlay=true, max_bars_back=500)
 
 len      = input.int(126, "帯の計算期間（営業日）", minval=10)
 bins     = input.int(40,  "分割数", minval=5)
 showZone = input.bool(true, "押し目ゾーン（帯上端〜-8%）を表示")
 extendN  = input.int(30, "右への延長（本数）", minval=0)
+invInput = input.float(0.0, "無効ライン（手入力・0なら銘柄表から自動）", minval=0.0)
+
+// 銘柄表の無効ライン（スペースのウォッチリスト登録値）
+invTable = switch syminfo.ticker
+    "8628" => 945.0
+    "8052" => 2897.0
+    "7014" => 3110.0
+    => 0.0
+invLine = invInput > 0 ? invInput : invTable
 
 // レンジはグローバルで毎バー計算する（関数内・条件内だと正しく取れないため）
 winLo = ta.lowest(low, len)
@@ -17,6 +26,8 @@ nbars = math.min(len, bar_index + 1)
 var box bandBox = na
 var box zoneBox = na
 var label infoLbl = na
+var line invLn = na
+var label invLbl = na
 
 if barstate.islast
     width = (winHi - winLo) / bins
@@ -50,8 +61,13 @@ if barstate.islast
     box.delete(bandBox)
     box.delete(zoneBox)
     label.delete(infoLbl)
+    line.delete(invLn)
+    label.delete(invLbl)
     x1 = bar_index - nbars + 1
     x2 = bar_index + extendN
+    if invLine > 0
+        invLn := line.new(x1, invLine, x2, invLine, color=color.new(color.red, 0), width=2, style=line.style_dashed)
+        invLbl := label.new(x2, invLine, "無効ライン " + str.tostring(invLine, "#,###"), style=label.style_label_left, color=color.new(color.black, 100), textcolor=color.red, size=size.normal)
     bandBox := box.new(x1, bandHi, x2, bandLo, border_color=color.new(color.orange, 0), border_width=1, bgcolor=color.new(color.orange, 85))
     if showZone
         zoneBox := box.new(bar_index, bandHi, x2, bandHi * 0.92, border_color=na, bgcolor=color.new(color.blue, 88))
