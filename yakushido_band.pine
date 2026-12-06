@@ -22,7 +22,7 @@ f_band(p_len, p_bins) =>
             l = low[i]
             span = h - l
             if v > 0 and span > 0
-                first = math.max(0, int(math.floor((l - winLo) / width)))
+                first = math.min(p_bins - 1, math.max(0, int(math.floor((l - winLo) / width))))
                 last = math.min(p_bins - 1, int(math.floor((h - winLo) / width)))
                 for j = first to last
                     binLo = winLo + j * width
