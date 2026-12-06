@@ -161,6 +161,34 @@ def draw_wicon(d, cx, cy, s, kind, seed):
                 sketch_w(d, [(cx + dx * s - math.cos(math.radians(a)) * 0.07 * s, cy + 0.38 * s - math.sin(math.radians(a)) * 0.07 * s),
                              (cx + dx * s + math.cos(math.radians(a)) * 0.07 * s, cy + 0.38 * s + math.sin(math.radians(a)) * 0.07 * s)], (66, 88, 122), 4, seed + int(dx * 100) + a)
 
+JMA_URL = "https://www.jma.go.jp/bosai/forecast/data/forecast/460100.json"
+JMA_AREA = "460020"  # 大隅地方（鹿屋市）
+
+def fetch_jma_pops():
+    """気象庁の大隅地方の降水確率を、今日の残り6時間ブロックで返す。
+    戻り値: [(開始時刻, 終了時刻, 確率%)] 。取得できなければ空リスト。"""
+    req = urllib.request.Request(JMA_URL, headers={"User-Agent": "Mozilla/5.0"})
+    d = json.load(urllib.request.urlopen(req, timeout=30))
+    now = datetime.now(JST)
+    for ts in d[0]["timeSeries"]:
+        if not ts["areas"] or "pops" not in ts["areas"][0]:
+            continue
+        for a in ts["areas"]:
+            if a["area"]["code"] != JMA_AREA:
+                continue
+            blocks = []
+            for t, p in zip(ts["timeDefines"], a["pops"]):
+                try:
+                    pop = int(p)
+                except (TypeError, ValueError):
+                    continue
+                start = datetime.fromisoformat(t)
+                end = start + timedelta(hours=6)
+                if start.date() == now.date() and end > now:
+                    blocks.append((start, end, pop))
+            return blocks
+    return []
+
 def make_weather():
     import urllib.parse
     q = urllib.parse.urlencode({
@@ -171,6 +199,11 @@ def make_weather():
     w = json.load(urllib.request.urlopen(req, timeout=30))
     day = w["daily"]
     code = day["weather_code"][0]
+    try:
+        jma_blocks = fetch_jma_pops()
+    except Exception as e:
+        print("jma pops failed:", e)
+        jma_blocks = []
     W, H = 620, 1240
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
@@ -183,8 +216,19 @@ def make_weather():
     f_m = ImageFont.truetype(FR, 46)
     d.text((W / 2 - 20, 700), f"最高 {day['temperature_2m_max'][0]:.0f}°", font=f_m, fill=RUST, anchor="ra")
     d.text((W / 2 + 20, 700), f"最低 {day['temperature_2m_min'][0]:.0f}°", font=f_m, fill=INDIGO, anchor="la")
-    pp = day["precipitation_probability_max"][0]
-    d.text((W / 2, 830), f"降水確率 {pp if pp is not None else '--'}%", font=f_m, fill=BROWN, anchor="ma")
+    if jma_blocks:
+        d.text((W / 2, 800), "降水確率", font=ImageFont.truetype(FB, 34), fill=BROWN, anchor="ma")
+        n = len(jma_blocks)
+        f_h = ImageFont.truetype(FR, 26)
+        f_p = ImageFont.truetype(FB, 42)
+        for i, (st, en, pop) in enumerate(jma_blocks):
+            cx = W * (i + 0.5) / n
+            d.text((cx, 852), f"{st.hour}-{en.hour if en.hour else 24}時", font=f_h, fill=(110, 88, 64), anchor="ma")
+            d.text((cx, 892), f"{pop}%", font=f_p, fill=BROWN, anchor="ma")
+        d.text((W / 2, 962), "気象庁・大隅地方", font=ImageFont.truetype(FR, 22), fill=(110, 88, 64), anchor="ma")
+    else:
+        pp = day["precipitation_probability_max"][0]
+        d.text((W / 2, 830), f"降水確率 {pp if pp is not None else '--'}%", font=f_m, fill=BROWN, anchor="ma")
     now = datetime.now(JST)
     d.text((W / 2, H - 70), f"{now:%m/%d %H:%M} 更新", font=ImageFont.truetype(FR, 28), fill=(110, 88, 64), anchor="ma")
     img.save("weather_p.png")
