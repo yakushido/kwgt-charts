@@ -1,1 +1,1 @@
-run 2026-12-06 12:16 jma-pops-switch
+run 2026-12-06 17:14 weather-square
