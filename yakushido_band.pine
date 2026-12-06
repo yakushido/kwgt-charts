@@ -2,7 +2,7 @@
 // 薬師堂メソッド「帯」インジケーター
 // 帯 = 直近126営業日の出来高プロファイル最多帯（価格レンジ40分割・出来高を安値〜高値へ均等配分）
 // スペース(listquadrants)・bottom_check と同一の計算方法
-indicator("薬師堂 帯（126日・最多帯）", overlay=true, max_bars_back=500)
+indicator("薬師堂 帯 v2（126日・最多帯）", overlay=true, max_bars_back=500)
 
 len      = input.int(126, "帯の計算期間（営業日）", minval=10)
 bins     = input.int(40,  "分割数", minval=5)
@@ -27,12 +27,18 @@ f_band(p_len, p_bins) =>
                 for j = first to last
                     binLo = winLo + j * width
                     overlap = math.min(h, binLo + width) - math.max(l, binLo)
-                    if overlap > 0
+                    if overlap > 0 and j >= 0 and j < p_bins
                         array.set(totals, j, array.get(totals, j) + v * overlap / span)
             else if v > 0
                 idx = math.min(p_bins - 1, math.max(0, int(math.floor((close[i] - winLo) / width))))
                 array.set(totals, idx, array.get(totals, idx) + v)
-    best = array.indexof(totals, array.max(totals))
+    best = 0
+    bestVal = array.get(totals, 0)
+    for k = 1 to p_bins - 1
+        kv = array.get(totals, k)
+        if kv > bestVal
+            bestVal := kv
+            best := k
     bLo = winLo + best * width
     bHi = winLo + (best + 1) * width
     [bLo, bHi, n]
