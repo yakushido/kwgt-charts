@@ -251,6 +251,8 @@ if __name__ == "__main__":
         dashboard.main()
         import os, subprocess
         if os.environ.get("GITHUB_ACTIONS"):
+            subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=False)
+            subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], check=False)
             subprocess.run(["git", "add", "dashboard.png"], check=False)
             subprocess.run(["git", "commit", "-m", "Update dashboard"], check=False)
     except Exception as e:
