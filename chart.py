@@ -246,3 +246,12 @@ if __name__ == "__main__":
             subprocess.run(["git", "commit", "-m", "Update weather"], check=False)
     except Exception as e:
         print("weather failed:", e)
+    try:
+        import dashboard
+        dashboard.main()
+        import os, subprocess
+        if os.environ.get("GITHUB_ACTIONS"):
+            subprocess.run(["git", "add", "dashboard.png"], check=False)
+            subprocess.run(["git", "commit", "-m", "Update dashboard"], check=False)
+    except Exception as e:
+        print("dashboard failed:", e)
