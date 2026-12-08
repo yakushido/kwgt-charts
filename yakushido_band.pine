@@ -1,8 +1,10 @@
 //@version=5
-// 薬師堂メソッド「帯」インジケーター
+// 薬師堂メソッド「帯」インジケーター v5
 // 帯 = 直近126営業日の出来高プロファイル最多帯（価格レンジ40分割・出来高を安値〜高値へ均等配分）
-// スペース(listquadrants)・bottom_check と同一の計算方法
-indicator("薬師堂 帯 v4（126日・最多帯）", overlay=true, max_bars_back=500)
+// v5: チャートの時間足によらず、常に対象足より下位の日足データから126営業日分を集めて計算する。
+//     週足・月足でも日足と同じ帯が出る（日足では従来v4と同一）。
+//     日足より短い足（分足等）では下位日足が取れないため、従来通りチャート足で計算する（フォールバック）。
+indicator("薬師堂 帯 v5（126日・最多帯）", overlay=true, max_bars_back=500)
 
 len      = input.int(126, "帯の計算期間（営業日）", minval=10)
 bins     = input.int(40,  "分割数", minval=5)
@@ -14,14 +16,63 @@ invInput = input.float(0.0, "無効ライン（手入力・0なら銘柄表か�
 invTable = switch syminfo.ticker
     "8628" => 945.0
     "8052" => 2897.0
-    "7014" => 3110.0
+    "7014" => 3485.0
     => 0.0
 invLine = invInput > 0 ? invInput : invTable
 
-// レンジはグローバルで毎バー計算する（関数内・条件内だと正しく取れないため）
-winLo = ta.lowest(low, len)
-winHi = ta.highest(high, len)
-nbars = math.min(len, bar_index + 1)
+// ---- 日足データの収集（時間足によらない帯のため） ----
+// チャート足以下の日足を毎バー取り込み、直近 len 営業日分だけ var 配列に保持する。
+// リアルタイムの再実行で同じ日を二重に数えないよう、日足の時刻で新規／更新を判定する。
+dH = request.security_lower_tf(syminfo.tickerid, "D", high,   ignore_invalid_timeframe=true)
+dL = request.security_lower_tf(syminfo.tickerid, "D", low,    ignore_invalid_timeframe=true)
+dV = request.security_lower_tf(syminfo.tickerid, "D", volume, ignore_invalid_timeframe=true)
+dC = request.security_lower_tf(syminfo.tickerid, "D", close,  ignore_invalid_timeframe=true)
+dT = request.security_lower_tf(syminfo.tickerid, "D", time,   ignore_invalid_timeframe=true)
+
+var float[] dayH = array.new_float(0)
+var float[] dayL = array.new_float(0)
+var float[] dayV = array.new_float(0)
+var float[] dayC = array.new_float(0)
+var int[]   dayT = array.new_int(0)
+
+if not na(dH) and not na(dT)
+    sz = array.size(dH)
+    if sz > 0
+        for k = 0 to sz - 1
+            t = array.get(dT, k)
+            nDay = array.size(dayT)
+            if nDay == 0
+                array.push(dayH, array.get(dH, k))
+                array.push(dayL, array.get(dL, k))
+                array.push(dayV, nz(array.get(dV, k), 0.0))
+                array.push(dayC, array.get(dC, k))
+                array.push(dayT, t)
+                if array.size(dayT) > len
+                    array.shift(dayH)
+                    array.shift(dayL)
+                    array.shift(dayV)
+                    array.shift(dayC)
+                    array.shift(dayT)
+            else
+                lastT = array.get(dayT, nDay - 1)
+                if t > lastT
+                    array.push(dayH, array.get(dH, k))
+                    array.push(dayL, array.get(dL, k))
+                    array.push(dayV, nz(array.get(dV, k), 0.0))
+                    array.push(dayC, array.get(dC, k))
+                    array.push(dayT, t)
+                    if array.size(dayT) > len
+                        array.shift(dayH)
+                        array.shift(dayL)
+                        array.shift(dayV)
+                        array.shift(dayC)
+                        array.shift(dayT)
+                else if t == lastT
+                    // 同じ日の更新（当日の値動き）で最後の要素を差し替える
+                    array.set(dayH, nDay - 1, array.get(dH, k))
+                    array.set(dayL, nDay - 1, array.get(dL, k))
+                    array.set(dayV, nDay - 1, nz(array.get(dV, k), 0.0))
+                    array.set(dayC, nDay - 1, array.get(dC, k))
 
 var box bandBox = na
 var box zoneBox = na
@@ -30,13 +81,35 @@ var line invLn = na
 var label invLbl = na
 
 if barstate.islast
+    // 計算に使う日足列を用意する：日足収集が十分ならそれを、足りなければチャート足（v4互換）
+    useDaily = array.size(dayH) >= 10
+    float[] sH = array.new_float(0)
+    float[] sL = array.new_float(0)
+    float[] sV = array.new_float(0)
+    float[] sC = array.new_float(0)
+    if useDaily
+        for i = 0 to array.size(dayH) - 1
+            array.push(sH, array.get(dayH, i))
+            array.push(sL, array.get(dayL, i))
+            array.push(sV, array.get(dayV, i))
+            array.push(sC, array.get(dayC, i))
+    else
+        nb = math.min(len, bar_index + 1)
+        for i = nb - 1 to 0
+            array.push(sH, high[i])
+            array.push(sL, low[i])
+            array.push(sV, nz(volume[i], 0.0))
+            array.push(sC, close[i])
+    cnt = array.size(sH)
+    winLo = array.min(sL)
+    winHi = array.max(sH)
     width = (winHi - winLo) / bins
     totals = array.new_float(bins, 0.0)
-    if width > 0
-        for i = 0 to nbars - 1
-            v = nz(volume[i], 0)
-            h = high[i]
-            l = low[i]
+    if width > 0 and cnt > 0
+        for i = 0 to cnt - 1
+            v = array.get(sV, i)
+            h = array.get(sH, i)
+            l = array.get(sL, i)
             span = h - l
             if v > 0 and span > 0
                 first = math.min(bins - 1, math.max(0, int(math.floor((l - winLo) / width))))
@@ -47,7 +120,7 @@ if barstate.islast
                     if overlap > 0 and j >= 0 and j < bins
                         array.set(totals, j, array.get(totals, j) + v * overlap / span)
             else if v > 0
-                idx = math.min(bins - 1, math.max(0, int(math.floor((close[i] - winLo) / width))))
+                idx = math.min(bins - 1, math.max(0, int(math.floor((array.get(sC, i) - winLo) / width))))
                 array.set(totals, idx, array.get(totals, idx) + v)
     best = 0
     bestVal = array.get(totals, 0)
@@ -63,7 +136,13 @@ if barstate.islast
     label.delete(infoLbl)
     line.delete(invLn)
     label.delete(invLbl)
-    x1 = bar_index - nbars + 1
+    // 箱の左端：日足収集を使った場合は時間足に換算（週足≒5営業日/本、月足≒21営業日/本）
+    barsBack = cnt - 1
+    if useDaily and timeframe.isweekly
+        barsBack := int(math.ceil(cnt / 5.0)) - 1
+    if useDaily and timeframe.ismonthly
+        barsBack := int(math.ceil(cnt / 21.0)) - 1
+    x1 = bar_index - barsBack
     x2 = bar_index + extendN
     if invLine > 0
         invLn := line.new(x1, invLine, x2, invLine, color=color.new(color.red, 0), width=2, style=line.style_dashed)
