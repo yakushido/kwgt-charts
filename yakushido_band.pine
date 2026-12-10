@@ -15,7 +15,7 @@ invInput = input.float(0.0, "無効ライン（手入力・0なら銘柄表か�
 // 銘柄表の無効ライン（スペースのウォッチリスト登録値）
 invTable = switch syminfo.ticker
     "8628" => 945.0
-    "8052" => 2897.0
+    "8052" => 2975.0
     "7014" => 3485.0
     => 0.0
 invLine = invInput > 0 ? invInput : invTable
