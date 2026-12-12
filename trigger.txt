@@ -1,1 +1,1 @@
-run 2026-12-12 17:30 JST weekend-evening
+run 2026-12-13 06:00
