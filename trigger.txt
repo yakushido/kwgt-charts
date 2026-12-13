@@ -1,1 +1,1 @@
-run 2026-12-13 12:05 weekend-midday
+run 2026-12-13 08:29:26 UTC weekend-evening
