@@ -10,11 +10,67 @@ from PIL import Image, ImageDraw, ImageFont
 JST = timezone(timedelta(hours=9))
 
 def fetch_closes():
-    url = "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=6mo&interval=1d"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    data = json.load(urllib.request.urlopen(req, timeout=30))
-    closes = data["chart"]["result"][0]["indicators"]["quote"][0]["close"]
-    return [c for c in closes if c]
+    """日経平均の日足終値を返す。
+
+    主ソースは Yahoo Finance。ただし Yahoo は翌朝になっても直近営業日の
+    close が None のままのことがある（2026-12-15朝に 12/14 分で確認）。
+    None を捨てるだけだと前営業日の終値を最新として描いてしまうため、
+    日付単位で突き合わせ、欠けた日は日経公式CSV（indexes.nikkei.co.jp、
+    終値は第2列）→ Yahoo別ホストの順で補う。既にある Yahoo の値は上書きしない。"""
+    import csv, io, time
+    from datetime import datetime as _dt
+
+    def yahoo(host):
+        url = f"https://{host}/v8/finance/chart/%5EN225?range=6mo&interval=1d"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        data = json.load(urllib.request.urlopen(req, timeout=30))
+        result = data["chart"]["result"][0]
+        stamps = result["timestamp"]
+        closes = result["indicators"]["quote"][0]["close"]
+        out = {}
+        for t, c in zip(stamps, closes):
+            if c:
+                out[_dt.fromtimestamp(t, JST).date()] = c
+        return out
+
+    def nikkei_official():
+        # 日経公式の日次CSV（Shift_JIS）。列は 日付,終値,始値,高値,安値。
+        # 末尾に注記の行があるので、パースできない行は読み飛ばす。
+        url = "https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_jp.csv"
+        last_err = None
+        for _ in range(3):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                text = urllib.request.urlopen(req, timeout=30).read().decode("shift_jis", errors="replace")
+                out = {}
+                for row in csv.reader(io.StringIO(text)):
+                    if len(row) < 2:
+                        continue
+                    try:
+                        out[_dt.strptime(row[0].strip(), "%Y/%m/%d").date()] = float(row[1])
+                    except (TypeError, ValueError):
+                        continue
+                if out:
+                    return out
+            except Exception as e:  # noqa: BLE001
+                last_err = e
+                time.sleep(3)
+        raise last_err if last_err else RuntimeError("nikkei official empty")
+
+    by_date = yahoo("query1.finance.yahoo.com")
+    first_date = min(by_date) if by_date else None
+    for filler in (nikkei_official, lambda: yahoo("query2.finance.yahoo.com")):
+        try:
+            extra = filler()
+        except Exception as e:  # noqa: BLE001
+            print("fetch_closes fallback failed:", e)
+            continue
+        added = [d for d in extra if d not in by_date and (first_date is None or d >= first_date)]
+        for d in added:
+            by_date[d] = extra[d]
+        if added:
+            print("fetch_closes: filled", [str(d) for d in sorted(added)], "from fallback")
+    return [by_date[d] for d in sorted(by_date)]
 
 def ma(data, n):
     return [sum(data[i - n + 1:i + 1]) / n if i >= n - 1 else None for i in range(len(data))]
