@@ -1,7 +1,7 @@
 {
  "pickDate": "2026-12-16",
  "kpi": {
-  "picks": 1,
+  "picks": 18,
   "almost": 1,
   "ready": 47,
   "light": 36
@@ -18,55 +18,55 @@
   }
  },
  "breadth": {
-  "up": 88,
-  "down": 132,
-  "flat": 5,
+  "up": 99,
+  "down": 124,
+  "flat": 2,
   "total": 225,
-  "asOf": "2026-12-15 大引け"
+  "asOf": "2026-12-16 前場引け"
  },
  "sectors": {
   "strong": [
    {
-    "name": "繊維製品",
-    "pct": 1.43
-   },
-   {
-    "name": "精密機器",
-    "pct": 0.88
-   },
-   {
-    "name": "非鉄金属",
-    "pct": 0.8
-   },
-   {
-    "name": "ガラス・土石製品",
-    "pct": 0.64
+    "name": "銀行業",
+    "pct": 3.25
    },
    {
     "name": "金属製品",
-    "pct": 0.64
+    "pct": 2.98
+   },
+   {
+    "name": "繊維製品",
+    "pct": 1.67
+   },
+   {
+    "name": "空運業",
+    "pct": 1.22
+   },
+   {
+    "name": "非鉄金属",
+    "pct": 1.16
    }
   ],
   "weak": [
    {
-    "name": "医薬品",
-    "pct": -2.18
+    "name": "鉄鋼",
+    "pct": -1.84
    },
    {
-    "name": "保険業",
-    "pct": -1.95
+    "name": "輸送用機器",
+    "pct": -1.73
    },
    {
-    "name": "建設",
+    "name": "水産・農林業",
+    "pct": -1.65
+   },
+   {
+    "name": "不動産業",
     "pct": -1.63
    },
    {
-    "name": "海運業",
-    "pct": -1.32
-   },
-   {
-    "name": "銀行業",
-    "pct": -1.3
+    "name": "医薬品",
+    "pct": -1.61
    }
   ]
  },
@@ -78,6 +78,142 @@
    "width": 120,
    "close": 3010,
    "gapPct": 5.6
+  },
+  {
+   "name": "日機装",
+   "code": "6376",
+   "center": 3600,
+   "width": 170,
+   "close": 2575,
+   "gapPct": -28.5
+  },
+  {
+   "name": "山陽電気鉄道",
+   "code": "9052",
+   "center": 1950,
+   "width": 110,
+   "close": 1918,
+   "gapPct": -1.6
+  },
+  {
+   "name": "第一実業",
+   "code": "8059",
+   "center": 3400,
+   "width": 160,
+   "close": 3150,
+   "gapPct": -7.4
+  },
+  {
+   "name": "丸大食品",
+   "code": "2288",
+   "center": 2150,
+   "width": 110,
+   "close": 2126,
+   "gapPct": -1.1
+  },
+  {
+   "name": "大同メタル工業",
+   "code": "7245",
+   "center": 1200,
+   "width": 70,
+   "close": 966,
+   "gapPct": -19.5
+  },
+  {
+   "name": "たけびし",
+   "code": "7510",
+   "center": 2700,
+   "width": 140,
+   "close": 2546,
+   "gapPct": -5.7
+  },
+  {
+   "name": "テクノフレックス",
+   "code": "3449",
+   "center": 3900,
+   "width": 170,
+   "close": 3105,
+   "gapPct": -20.4
+  },
+  {
+   "name": "朝日工業社",
+   "code": "1975",
+   "center": 3750,
+   "width": 190,
+   "close": 3410,
+   "gapPct": -9.1
+  },
+  {
+   "name": "日本精機",
+   "code": "7287",
+   "center": 2300,
+   "width": 120,
+   "close": 2274,
+   "gapPct": -1.1
+  },
+  {
+   "name": "日本電技",
+   "code": "1723",
+   "center": 2050,
+   "width": 110,
+   "close": 1773,
+   "gapPct": -13.5
+  },
+  {
+   "name": "トーカロ",
+   "code": "3433",
+   "center": 2850,
+   "width": 140,
+   "close": 2532,
+   "gapPct": -11.2
+  },
+  {
+   "name": "メック",
+   "code": "4971",
+   "center": 6500,
+   "width": 290,
+   "close": 5380,
+   "gapPct": -17.2
+  },
+  {
+   "name": "扶桑化学工業",
+   "code": "4368",
+   "center": 2950,
+   "width": 140,
+   "close": 2800,
+   "gapPct": -5.1
+  },
+  {
+   "name": "日鉄鉱業",
+   "code": "1515",
+   "center": 2350,
+   "width": 120,
+   "close": 2321,
+   "gapPct": -1.2
+  },
+  {
+   "name": "ステラ　ケミファ",
+   "code": "4109",
+   "center": 5200,
+   "width": 250,
+   "close": 4495,
+   "gapPct": -13.6
+  },
+  {
+   "name": "エリアリンク",
+   "code": "8914",
+   "center": 810,
+   "width": 40,
+   "close": 812,
+   "gapPct": 0.2
+  },
+  {
+   "name": "ディア・ライフ",
+   "code": "3245",
+   "center": 1050,
+   "width": 50,
+   "close": 858,
+   "gapPct": -18.3
   }
  ],
  "almost": [
