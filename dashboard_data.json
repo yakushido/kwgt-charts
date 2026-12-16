@@ -1,10 +1,10 @@
 {
- "pickDate": "2026-12-16",
+ "pickDate": "2026-12-17",
  "kpi": {
-  "picks": 18,
-  "almost": 1,
-  "ready": 47,
-  "light": 36
+  "picks": 11,
+  "almost": 6,
+  "ready": 53,
+  "light": 32
  },
  "rrg": {
   "asOf": "2026-12-11",
@@ -18,205 +18,164 @@
   }
  },
  "breadth": {
-  "up": 99,
-  "down": 124,
-  "flat": 2,
+  "up": 111,
+  "down": 114,
+  "flat": 0,
   "total": 225,
-  "asOf": "2026-12-16 前場引け"
+  "asOf": "2026-12-16 大引け"
  },
  "sectors": {
   "strong": [
    {
-    "name": "銀行業",
-    "pct": 3.25
-   },
-   {
     "name": "金属製品",
-    "pct": 2.98
+    "pct": 5.63
    },
    {
-    "name": "繊維製品",
-    "pct": 1.67
-   },
-   {
-    "name": "空運業",
-    "pct": 1.22
+    "name": "銀行業",
+    "pct": 3.72
    },
    {
     "name": "非鉄金属",
-    "pct": 1.16
+    "pct": 2.97
+   },
+   {
+    "name": "電気機器",
+    "pct": 1.97
+   },
+   {
+    "name": "繊維製品",
+    "pct": 1.65
    }
   ],
   "weak": [
    {
-    "name": "鉄鋼",
-    "pct": -1.84
-   },
-   {
-    "name": "輸送用機器",
-    "pct": -1.73
-   },
-   {
     "name": "水産・農林業",
-    "pct": -1.65
+    "pct": -2.69
    },
    {
     "name": "不動産業",
-    "pct": -1.63
+    "pct": -2.29
+   },
+   {
+    "name": "輸送用機器",
+    "pct": -2.24
    },
    {
     "name": "医薬品",
-    "pct": -1.61
+    "pct": -2.21
+   },
+   {
+    "name": "鉄鋼",
+    "pct": -1.88
    }
   ]
  },
  "picks": [
   {
-   "name": "椿本興業",
-   "code": "8052",
-   "center": 2850,
-   "width": 120,
-   "close": 3010,
-   "gapPct": 5.6
-  },
-  {
    "name": "日機装",
    "code": "6376",
    "center": 3600,
    "width": 170,
-   "close": 2575,
-   "gapPct": -28.5
-  },
-  {
-   "name": "山陽電気鉄道",
-   "code": "9052",
-   "center": 1950,
-   "width": 110,
-   "close": 1918,
-   "gapPct": -1.6
-  },
-  {
-   "name": "第一実業",
-   "code": "8059",
-   "center": 3400,
-   "width": 160,
-   "close": 3150,
-   "gapPct": -7.4
-  },
-  {
-   "name": "丸大食品",
-   "code": "2288",
-   "center": 2150,
-   "width": 110,
-   "close": 2126,
-   "gapPct": -1.1
+   "close": 2592,
+   "gapPct": -28.0
   },
   {
    "name": "大同メタル工業",
    "code": "7245",
    "center": 1200,
    "width": 70,
-   "close": 966,
-   "gapPct": -19.5
+   "close": 961,
+   "gapPct": -19.9
   },
   {
    "name": "たけびし",
    "code": "7510",
    "center": 2700,
    "width": 140,
-   "close": 2546,
-   "gapPct": -5.7
+   "close": 2549,
+   "gapPct": -5.6
   },
   {
    "name": "テクノフレックス",
    "code": "3449",
    "center": 3900,
    "width": 170,
-   "close": 3105,
-   "gapPct": -20.4
+   "close": 3175,
+   "gapPct": -18.6
   },
   {
    "name": "朝日工業社",
    "code": "1975",
    "center": 3750,
    "width": 190,
-   "close": 3410,
-   "gapPct": -9.1
+   "close": 3420,
+   "gapPct": -8.8
   },
   {
    "name": "日本精機",
    "code": "7287",
    "center": 2300,
    "width": 120,
-   "close": 2274,
-   "gapPct": -1.1
+   "close": 2250,
+   "gapPct": -2.2
   },
   {
    "name": "日本電技",
    "code": "1723",
    "center": 2050,
    "width": 110,
-   "close": 1773,
-   "gapPct": -13.5
+   "close": 1778,
+   "gapPct": -13.3
   },
   {
    "name": "トーカロ",
    "code": "3433",
    "center": 2850,
    "width": 140,
-   "close": 2532,
-   "gapPct": -11.2
+   "close": 2560,
+   "gapPct": -10.2
   },
   {
    "name": "メック",
    "code": "4971",
    "center": 6500,
    "width": 290,
-   "close": 5380,
-   "gapPct": -17.2
+   "close": 5430,
+   "gapPct": -16.5
   },
   {
    "name": "扶桑化学工業",
    "code": "4368",
    "center": 2950,
    "width": 140,
-   "close": 2800,
-   "gapPct": -5.1
-  },
-  {
-   "name": "日鉄鉱業",
-   "code": "1515",
-   "center": 2350,
-   "width": 120,
-   "close": 2321,
-   "gapPct": -1.2
+   "close": 2786,
+   "gapPct": -5.6
   },
   {
    "name": "ステラ　ケミファ",
    "code": "4109",
    "center": 5200,
    "width": 250,
-   "close": 4495,
-   "gapPct": -13.6
-  },
-  {
-   "name": "エリアリンク",
-   "code": "8914",
-   "center": 810,
-   "width": 40,
-   "close": 812,
-   "gapPct": 0.2
-  },
-  {
-   "name": "ディア・ライフ",
-   "code": "3245",
-   "center": 1050,
-   "width": 50,
-   "close": 858,
-   "gapPct": -18.3
+   "close": 4520,
+   "gapPct": -13.1
   }
  ],
  "almost": [
+  {
+   "name": "山陽電気鉄道"
+  },
+  {
+   "name": "丸大食品"
+  },
+  {
+   "name": "日鉄鉱業"
+  },
+  {
+   "name": "エリアリンク"
+  },
+  {
+   "name": "ディア・ライフ"
+  },
   {
    "name": "名村造船所"
   }
