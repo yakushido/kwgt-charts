@@ -1,10 +1,10 @@
 {
- "pickDate": "2026-12-17",
+ "pickDate": "2026-12-18",
  "kpi": {
-  "picks": 11,
-  "almost": 6,
-  "ready": 53,
-  "light": 32
+  "picks": 18,
+  "almost": 3,
+  "ready": 52,
+  "light": 33
  },
  "rrg": {
   "asOf": "2026-12-11",
@@ -18,55 +18,55 @@
   }
  },
  "breadth": {
-  "up": 137,
-  "down": 85,
-  "flat": 3,
+  "up": 139,
+  "down": 84,
+  "flat": 2,
   "total": 225,
-  "asOf": "2026-12-17 前場引け"
+  "asOf": "2026-12-17 大引け"
  },
  "sectors": {
   "strong": [
    {
     "name": "金属製品",
-    "pct": 4.54
+    "pct": 5.64
    },
    {
     "name": "非鉄金属",
-    "pct": 3.55
+    "pct": 3.62
    },
    {
     "name": "電気機器",
-    "pct": 2.05
+    "pct": 2.61
+   },
+   {
+    "name": "情報・通信業",
+    "pct": 1.91
    },
    {
     "name": "銀行業",
-    "pct": 1.56
-   },
-   {
-    "name": "その他金融業",
-    "pct": 1.5
+    "pct": 1.63
    }
   ],
   "weak": [
    {
-    "name": "空運業",
-    "pct": -1.54
-   },
-   {
-    "name": "輸送用機器",
-    "pct": -0.69
-   },
-   {
     "name": "ゴム製品",
-    "pct": -0.68
+    "pct": -1.14
    },
    {
     "name": "水産・農林業",
-    "pct": -0.67
+    "pct": -1.11
    },
    {
-    "name": "繊維製品",
-    "pct": -0.65
+    "name": "空運業",
+    "pct": -1.1
+   },
+   {
+    "name": "輸送用機器",
+    "pct": -0.96
+   },
+   {
+    "name": "パルプ・紙",
+    "pct": -0.64
    }
   ]
  },
@@ -76,105 +76,152 @@
    "code": "6376",
    "center": 3600,
    "width": 170,
-   "close": 2592,
-   "gapPct": -28.0
+   "close": 2681,
+   "gapPct": -25.5
   },
   {
    "name": "大同メタル工業",
    "code": "7245",
    "center": 1200,
    "width": 70,
-   "close": 961,
-   "gapPct": -19.9
+   "close": 970,
+   "gapPct": -19.2
   },
   {
    "name": "たけびし",
    "code": "7510",
    "center": 2700,
    "width": 140,
-   "close": 2549,
-   "gapPct": -5.6
+   "close": 2568,
+   "gapPct": -4.9
   },
   {
    "name": "テクノフレックス",
    "code": "3449",
    "center": 3900,
    "width": 170,
-   "close": 3175,
-   "gapPct": -18.6
+   "close": 3305,
+   "gapPct": -15.3
   },
   {
    "name": "朝日工業社",
    "code": "1975",
    "center": 3750,
    "width": 190,
-   "close": 3420,
-   "gapPct": -8.8
+   "close": 3485,
+   "gapPct": -7.1
   },
   {
    "name": "日本精機",
    "code": "7287",
    "center": 2300,
    "width": 120,
-   "close": 2250,
-   "gapPct": -2.2
+   "close": 2246,
+   "gapPct": -2.3
   },
   {
    "name": "日本電技",
    "code": "1723",
    "center": 2050,
    "width": 110,
-   "close": 1778,
-   "gapPct": -13.3
+   "close": 1834,
+   "gapPct": -10.5
   },
   {
    "name": "トーカロ",
    "code": "3433",
    "center": 2850,
    "width": 140,
-   "close": 2560,
-   "gapPct": -10.2
+   "close": 2622,
+   "gapPct": -8.0
   },
   {
    "name": "メック",
    "code": "4971",
    "center": 6500,
    "width": 290,
-   "close": 5430,
-   "gapPct": -16.5
+   "close": 5750,
+   "gapPct": -11.5
   },
   {
    "name": "扶桑化学工業",
    "code": "4368",
    "center": 2950,
    "width": 140,
-   "close": 2786,
-   "gapPct": -5.6
+   "close": 2912,
+   "gapPct": -1.3
   },
   {
    "name": "ステラ　ケミファ",
    "code": "4109",
    "center": 5200,
    "width": 250,
-   "close": 4520,
-   "gapPct": -13.1
+   "close": 4625,
+   "gapPct": -11.1
+  },
+  {
+   "name": "因幡電機産業",
+   "code": "9934",
+   "center": 2950,
+   "width": 130,
+   "close": 2696.5,
+   "gapPct": -8.6
+  },
+  {
+   "name": "石原ケミカル",
+   "code": "4462",
+   "center": 2700,
+   "width": 120,
+   "close": 2789,
+   "gapPct": 3.3
+  },
+  {
+   "name": "日本車輌製造",
+   "code": "7102",
+   "center": 3450,
+   "width": 150,
+   "close": 3530,
+   "gapPct": 2.3
+  },
+  {
+   "name": "月島ホールディングス",
+   "code": "6332",
+   "center": 2550,
+   "width": 130,
+   "close": 2484,
+   "gapPct": -2.6
+  },
+  {
+   "name": "荏原実業",
+   "code": "6328",
+   "center": 2300,
+   "width": 120,
+   "close": 2405,
+   "gapPct": 4.6
+  },
+  {
+   "name": "山陽電気鉄道",
+   "code": "9052",
+   "center": 1950,
+   "width": 110,
+   "close": 1891,
+   "gapPct": -3.0
+  },
+  {
+   "name": "エリアリンク",
+   "code": "8914",
+   "center": 810,
+   "width": 40,
+   "close": 797,
+   "gapPct": -1.6
   }
  ],
  "almost": [
   {
-   "name": "山陽電気鉄道"
-  },
-  {
-   "name": "丸大食品"
-  },
-  {
    "name": "日鉄鉱業"
   },
   {
-   "name": "エリアリンク"
-  },
-  {
-   "name": "ディア・ライフ"
+   "name": "丸大食品"
   },
   {
    "name": "名村造船所"
