@@ -1,10 +1,10 @@
 {
- "pickDate": "2026-12-22",
+ "pickDate": "2026-12-23",
  "kpi": {
-  "picks": 13,
-  "almost": 2,
-  "ready": 57,
-  "light": 35
+  "picks": 8,
+  "almost": 7,
+  "ready": 58,
+  "light": 39
  },
  "rrg": {
   "asOf": "2026-12-18",
@@ -18,55 +18,55 @@
   }
  },
  "breadth": {
-  "up": 148,
-  "down": 76,
-  "flat": 1,
+  "up": 116,
+  "down": 106,
+  "flat": 3,
   "total": 225,
-  "asOf": "2026-12-22 前場引け"
+  "asOf": "2026-12-22 大引け"
  },
  "sectors": {
   "strong": [
    {
     "name": "不動産業",
-    "pct": 2.68
+    "pct": 2.42
    },
    {
     "name": "輸送用機器",
-    "pct": 2.35
+    "pct": 2.2
    },
    {
     "name": "建設",
-    "pct": 2.17
+    "pct": 1.74
    },
    {
-    "name": "造船",
-    "pct": 2.07
+    "name": "電気・ガス業",
+    "pct": 1.33
    },
    {
-    "name": "情報・通信業",
-    "pct": 1.45
+    "name": "医薬品",
+    "pct": 1.23
    }
   ],
   "weak": [
    {
+    "name": "非鉄金属",
+    "pct": -1.71
+   },
+   {
+    "name": "金属製品",
+    "pct": -1.29
+   },
+   {
+    "name": "ガラス・土石製品",
+    "pct": -1.25
+   },
+   {
     "name": "サービス業",
-    "pct": -1.37
+    "pct": -1.17
    },
    {
-    "name": "その他製品",
-    "pct": -1.02
-   },
-   {
-    "name": "精密機器",
-    "pct": -0.72
-   },
-   {
-    "name": "小売業",
-    "pct": -0.58
-   },
-   {
-    "name": "証券・商品先物取引業",
-    "pct": -0.48
+    "name": "化学",
+    "pct": -1.11
    }
   ]
  },
@@ -76,107 +76,82 @@
    "code": "1975",
    "center": 3750,
    "width": 190,
-   "close": 3460,
-   "gapPct": -7.7
+   "close": 3490,
+   "gapPct": -6.9
   },
   {
    "name": "トーカロ",
    "code": "3433",
    "center": 2850,
    "width": 140,
-   "close": 2669,
-   "gapPct": -6.4
-  },
-  {
-   "name": "扶桑化学工業",
-   "code": "4368",
-   "center": 2950,
-   "width": 140,
-   "close": 2925,
-   "gapPct": -0.8
-  },
-  {
-   "name": "ステラ　ケミファ",
-   "code": "4109",
-   "center": 5200,
-   "width": 250,
-   "close": 4600,
-   "gapPct": -11.5
+   "close": 2644,
+   "gapPct": -7.2
   },
   {
    "name": "BASE",
    "code": "4477",
    "center": 330,
    "width": 20,
-   "close": 309,
-   "gapPct": -6.4
+   "close": 316,
+   "gapPct": -4.2
   },
   {
    "name": "ＡＲＥホールディングス",
    "code": "5857",
    "center": 3550,
    "width": 160,
-   "close": 3585,
-   "gapPct": 1.0
-  },
-  {
-   "name": "精工技研",
-   "code": "6834",
-   "center": 5100,
-   "width": 250,
-   "close": 4545,
-   "gapPct": -10.9
+   "close": 3550,
+   "gapPct": 0.0
   },
   {
    "name": "石原産業",
    "code": "4028",
    "center": 2750,
    "width": 140,
-   "close": 2720,
-   "gapPct": -1.1
-  },
-  {
-   "name": "フジボウホールディングス",
-   "code": "3104",
-   "center": 3500,
-   "width": 160,
-   "close": 3015,
-   "gapPct": -13.9
+   "close": 2710,
+   "gapPct": -1.5
   },
   {
    "name": "月島ホールディングス",
    "code": "6332",
    "center": 2550,
    "width": 130,
-   "close": 2533,
-   "gapPct": -0.7
+   "close": 2564,
+   "gapPct": 0.5
   },
   {
    "name": "ウェザーニューズ",
    "code": "4825",
    "center": 1950,
    "width": 100,
-   "close": 1801,
-   "gapPct": -7.6
+   "close": 1799,
+   "gapPct": -7.7
   },
   {
    "name": "ＬＡホールディングス",
    "code": "2986",
    "center": 2600,
    "width": 120,
-   "close": 2477,
-   "gapPct": -4.7
-  },
-  {
-   "name": "三精テクノロジーズ",
-   "code": "6357",
-   "center": 2450,
-   "width": 120,
-   "close": 2510,
-   "gapPct": 2.4
+   "close": 2471,
+   "gapPct": -5.0
   }
  ],
  "almost": [
+  {
+   "name": "扶桑化学工業"
+  },
+  {
+   "name": "ステラ　ケミファ"
+  },
+  {
+   "name": "精工技研"
+  },
+  {
+   "name": "フジボウホールディングス"
+  },
+  {
+   "name": "三精テクノロジーズ"
+  },
   {
    "name": "石原ケミカル"
   },
