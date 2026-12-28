@@ -1,10 +1,10 @@
 {
- "pickDate": "2026-12-28",
+ "pickDate": "2026-12-29",
  "kpi": {
-  "picks": 5,
+  "picks": 9,
   "almost": 7,
-  "ready": 54,
-  "light": 39
+  "ready": 47,
+  "light": 41
  },
  "rrg": {
   "asOf": "2026-12-25",
@@ -18,118 +18,150 @@
   }
  },
  "breadth": {
-  "up": 103,
-  "down": 118,
-  "flat": 4,
+  "up": 139,
+  "down": 84,
+  "flat": 2,
   "total": 225,
-  "asOf": "2026-12-28 前場引け"
+  "asOf": "2026-12-28 大引け"
  },
  "sectors": {
   "strong": [
    {
     "name": "造船",
-    "pct": 2.49
-   },
-   {
-    "name": "非鉄金属",
-    "pct": 1.43
+    "pct": 2.57
    },
    {
     "name": "海運業",
-    "pct": 0.84
+    "pct": 1.59
    },
    {
-    "name": "水産・農林業",
-    "pct": 0.7
+    "name": "非鉄金属",
+    "pct": 1.53
    },
    {
     "name": "電気・ガス業",
-    "pct": 0.65
+    "pct": 1.08
+   },
+   {
+    "name": "卸売業",
+    "pct": 1.06
    }
   ],
   "weak": [
    {
-    "name": "サービス業",
-    "pct": -1.05
+    "name": "その他製品",
+    "pct": -0.94
    },
    {
-    "name": "その他製品",
-    "pct": -0.96
+    "name": "金属製品",
+    "pct": -0.67
    },
    {
     "name": "小売業",
-    "pct": -0.92
+    "pct": -0.57
    },
    {
-    "name": "輸送用機器",
-    "pct": -0.53
+    "name": "サービス業",
+    "pct": -0.38
    },
    {
-    "name": "繊維製品",
-    "pct": -0.45
+    "name": "空運業",
+    "pct": -0.31
    }
   ]
  },
  "picks": [
   {
-   "name": "石原産業",
-   "code": "4028",
-   "center": 2750,
-   "width": 140,
-   "close": 2744,
-   "gapPct": -0.2
-  },
-  {
-   "name": "ウェザーニューズ",
-   "code": "4825",
-   "center": 1950,
-   "width": 100,
-   "close": 1802,
-   "gapPct": -7.6
-  },
-  {
-   "name": "フジボウホールディングス",
-   "code": "3104",
-   "center": 3500,
-   "width": 160,
-   "close": 3060,
-   "gapPct": -12.6
-  },
-  {
-   "name": "トーカロ",
-   "code": "3433",
-   "center": 2850,
-   "width": 140,
-   "close": 2663,
-   "gapPct": -6.6
-  },
-  {
-   "name": "精工技研",
-   "code": "6834",
-   "center": 5100,
+   "name": "ステラ　ケミファ",
+   "code": "4109",
+   "center": 5200,
    "width": 250,
-   "close": 4375,
-   "gapPct": -14.2
+   "close": 4590,
+   "gapPct": -11.7
+  },
+  {
+   "name": "扶桑化学工業",
+   "code": "4368",
+   "center": 2950,
+   "width": 140,
+   "close": 2784,
+   "gapPct": -5.6
+  },
+  {
+   "name": "Sansan",
+   "code": "4443",
+   "center": 2000,
+   "width": 90,
+   "close": 1902,
+   "gapPct": -4.9
+  },
+  {
+   "name": "三洋化成工業",
+   "code": "4471",
+   "center": 1550,
+   "width": 80,
+   "close": 1437,
+   "gapPct": -7.3
+  },
+  {
+   "name": "ブロードリーフ",
+   "code": "3673",
+   "center": 460,
+   "width": 30,
+   "close": 368,
+   "gapPct": -20.0
+  },
+  {
+   "name": "Ｆｉｎａｔｅｘｔホールディングス",
+   "code": "4419",
+   "center": 1300,
+   "width": 80,
+   "close": 1193,
+   "gapPct": -8.2
+  },
+  {
+   "name": "京阪神ビルディング",
+   "code": "8818",
+   "center": 1050,
+   "width": 70,
+   "close": 869,
+   "gapPct": -17.2
+  },
+  {
+   "name": "東光高岳",
+   "code": "6617",
+   "center": 7400,
+   "width": 350,
+   "close": 5410,
+   "gapPct": -26.9
+  },
+  {
+   "name": "山一電機",
+   "code": "6941",
+   "center": 8200,
+   "width": 380,
+   "close": 7080,
+   "gapPct": -13.7
   }
  ],
  "almost": [
   {
-   "name": "朝日工業社"
+   "name": "石原産業"
+  },
+  {
+   "name": "ウェザーニューズ"
   },
   {
    "name": "千代田化工建設"
   },
   {
-   "name": "BASE"
-  },
-  {
-   "name": "ステラ　ケミファ"
-  },
-  {
    "name": "石原ケミカル"
   },
   {
-   "name": "扶桑化学工業"
+   "name": "BASE"
+  },
+  {
+   "name": "ノーリツ鋼機"
   },
   {
    "name": "ＬＡホールディングス"
