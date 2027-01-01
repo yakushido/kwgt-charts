@@ -1,10 +1,12 @@
 //@version=5
-// 薬師堂メソッド「帯」インジケーター v5
-// 帯 = 直近126営業日の出来高プロファイル最多帯（価格レンジ40分割・出来高を安値〜高値へ均等配分）
+// 薬師堂メソッド「帯」インジケーター v6
+// 帯 = 直近126営業日の出来高プロファイル最多帯（価格レンジ40分割・出来高を安値〜高値が触れた分割帯へ均等配分）
+// v6: 配分方式を均等配分に統一（2027-01-01 本人決定）。v5までは見出しが均等配分でも
+//     実装は重なり比例配分で、検証済み定義（スペース／正面比較）と食い違っていた。
 // v5: チャートの時間足によらず、常に対象足より下位の日足データから126営業日分を集めて計算する。
 //     週足・月足でも日足と同じ帯が出る（日足では従来v4と同一）。
 //     日足より短い足（分足等）では下位日足が取れないため、従来通りチャート足で計算する（フォールバック）。
-indicator("薬師堂 帯 v5（126日・最多帯）", overlay=true, max_bars_back=500)
+indicator("薬師堂 帯 v6（126日・最多帯）", overlay=true, max_bars_back=500)
 
 len      = input.int(126, "帯の計算期間（営業日）", minval=10)
 bins     = input.int(40,  "分割数", minval=5)
@@ -154,11 +156,10 @@ if barstate.islast
             if v > 0 and span > 0
                 first = math.min(bins - 1, math.max(0, int(math.floor((l - winLo) / width))))
                 last = math.min(bins - 1, int(math.floor((h - winLo) / width)))
+                touched = last - first + 1
                 for j = first to last
-                    binLo = winLo + j * width
-                    overlap = math.min(h, binLo + width) - math.max(l, binLo)
-                    if overlap > 0 and j >= 0 and j < bins
-                        array.set(totals, j, array.get(totals, j) + v * overlap / span)
+                    if j >= 0 and j < bins
+                        array.set(totals, j, array.get(totals, j) + v / touched)
             else if v > 0
                 idx = math.min(bins - 1, math.max(0, int(math.floor((array.get(sC, i) - winLo) / width))))
                 array.set(totals, idx, array.get(totals, idx) + v)
