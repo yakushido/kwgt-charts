@@ -1,1 +1,1 @@
-run 2027-01-02 12:05 weekend-midday
+run 2027-01-02 17:30 weekend-evening
